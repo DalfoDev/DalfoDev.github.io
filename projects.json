@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Bulletin",
+    "category": "Android",
+    "description": "A team-built campus marketplace where university students verify their school email, browse and save listings, and message each other to buy or sell items.",
+    "technologies": [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Supabase"
+    ],
+    "image": {
+      "src": "img/bulletin.png",
+      "width": 512,
+      "height": 512,
+      "alt": "",
+      "fit": "contain"
+    },
+    "repository": "https://github.com/MPhamNguyen/Bulletin"
+  },
+  {
+    "title": "Robot Dog",
+    "category": "ML / CV",
+    "description": "Real-time gesture recognition for robotic control using MediaPipe, TensorFlow Lite, and OpenCV — 10 gestures at 25–30 FPS with sub-80 ms latency on CPU-only edge hardware.",
+    "technologies": [
+      "Python",
+      "OpenCV",
+      "TensorFlow Lite",
+      "MediaPipe"
+    ],
+    "preview": {
+      "code": [
+        "import cv2",
+        "from mediapipe import hands"
+      ],
+      "caption": "gesture → model → robot"
+    },
+    "repository": "https://github.com/DalfoDev/dog_ai"
+  },
+  {
+    "title": "AI Personal Trainer",
+    "category": "AI / Full Stack",
+    "description": "AI-powered fitness platform combining a React frontend with a FastAPI backend, Google Gemini, and the Wger exercise database to generate personalized workout routines, support chat-based coaching, and track progressive overload.",
+    "technologies": [
+      "React",
+      "FastAPI",
+      "Python",
+      "Gemini"
+    ],
+    "preview": {
+      "code": [
+        "from fastapi import FastAPI",
+        "from google import genai"
+      ],
+      "caption": "profile -> workout -> coaching"
+    },
+    "repository": "https://github.com/MPhamNguyen/AIPersonalTrainer"
+  },
+  {
+    "title": "Sandman",
+    "description": "An Arduino-driven robotic system, remote-controlled to separate microplastics from sand using a fine mesh filter.",
+    "technologies": [
+      "Arduino",
+      "C++",
+      "Robotics"
+    ],
+    "image": {
+      "src": "img/robot.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Sandman microplastics-sorting robot"
+    },
+    "repository": "https://github.com/DalfoDev/sandman"
+  },
+  {
+    "title": "Chess",
+    "description": "An interactive chess GUI in the spirit of chess.com. Handles real-time movement, castling, promotion dialogs, and FEN string display.",
+    "technologies": [
+      "JavaScript",
+      "OOP",
+      "GUI"
+    ],
+    "image": {
+      "src": "img/chess_fin.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Chess game interface screenshot"
+    },
+    "repository": "https://github.com/DalfoDev/chess"
+  },
+  {
+    "title": "Tic Tac Toe AI",
+    "description": "Tic Tac Toe with adjustable AI difficulty, from random moves up to an unbeatable Minimax opponent with alpha-beta pruning.",
+    "technologies": [
+      "Python",
+      "Minimax",
+      "AI"
+    ],
+    "image": {
+      "src": "img/tictactoe_ai.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Tic Tac Toe AI game board screenshot"
+    },
+    "repository": "https://github.com/DalfoDev/tictactoe.ai"
+  },
+  {
+    "title": "Beach Theta Tau",
+    "description": "Designed and built the organization's website in React — responsive layout, member profiles, and cross-browser support.",
+    "technologies": [
+      "React",
+      "Responsive"
+    ],
+    "image": {
+      "src": "img/Logo.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Beach Theta Tau website logo"
+    },
+    "repository": "https://github.com/BeachThetaTau/Beach-Theta-Tau_Website/tree/main",
+    "website": "https://www.beachthetatau.com"
+  },
+  {
+    "title": "Calculator",
+    "description": "A clean, responsive calculator app for everyday arithmetic — layout in HTML, styling in CSS, logic and display updates in JavaScript.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "image": {
+      "src": "img/calculator_fin.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Calculator app screenshot"
+    },
+    "repository": "https://github.com/DalfoDev/calculator"
+  }
+]

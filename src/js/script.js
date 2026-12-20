@@ -9,7 +9,103 @@ document.addEventListener('DOMContentLoaded', () => {
   initActiveNavLink();
   initPointerInteractions(prefersReducedMotion);
   initNavbarScroll();
+  loadProjects(prefersReducedMotion);
 });
+
+async function loadProjects(prefersReducedMotion) {
+  const grid = document.getElementById('project-grid');
+  if (!grid) return;
+
+  const template = document.getElementById('project-card-template');
+  const status = document.getElementById('project-status');
+
+  try {
+    const response = await fetch('./projects.json');
+    if (!response.ok) throw new Error(`Projects request failed: ${response.status}`);
+
+    const projects = await response.json();
+    if (projects.length === 0) {
+      status.textContent = 'No projects to display.';
+      status.hidden = false;
+      return;
+    }
+
+    const cards = projects.map(project => createProjectCard(template, project));
+    grid.append(...cards);
+  } catch (error) {
+    status.textContent = 'Projects could not be loaded.';
+    status.hidden = false;
+    console.error(error);
+    return;
+  }
+
+  initScrollReveal(prefersReducedMotion, grid);
+  initRipples(grid);
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    initTilt(grid);
+  }
+}
+
+function createProjectCard(template, project) {
+  const card = template.content.firstElementChild.cloneNode(true);
+  card.querySelector('h3').textContent = project.title;
+  card.querySelector('[data-description]').textContent = project.description;
+
+  const category = card.querySelector('[data-category]');
+  if (project.category) category.textContent = project.category;
+  else category.remove();
+
+  const technologies = card.querySelector('[data-technologies]');
+  for (const technology of project.technologies) {
+    const pill = document.createElement('span');
+    pill.className = 'tech-pill';
+    pill.textContent = technology;
+    technologies.append(pill);
+  }
+
+  card.querySelector('[data-repository]').href = project.repository;
+  const website = card.querySelector('[data-website]');
+  if (project.website) website.href = project.website;
+  else website.remove();
+
+  const preview = card.querySelector('[data-preview]');
+  const image = preview.querySelector('img');
+  const codePreview = preview.querySelector('[data-code-preview]');
+
+  if (project.image) {
+    const { src, width, height, alt, fit } = project.image;
+    image.src = src;
+    image.width = width;
+    image.height = height;
+    image.alt = alt;
+    if (fit === 'contain') image.classList.add('h-4/5', 'w-auto', 'rounded-2xl');
+    else image.classList.add('h-full', 'w-full', 'object-cover');
+    codePreview.remove();
+  } else if (project.preview) {
+    image.remove();
+    const caption = codePreview.querySelector('[data-caption]');
+    caption.textContent = project.preview.caption;
+
+    for (const code of project.preview.code) {
+      const line = document.createElement('p');
+      for (const [index, part] of code.split(/(\b(?:from|import)\b)/).entries()) {
+        if (index % 2 === 0) {
+          line.append(part);
+        } else {
+          const keyword = document.createElement('span');
+          keyword.className = 'kw';
+          keyword.textContent = part;
+          line.append(keyword);
+        }
+      }
+      caption.before(line);
+    }
+  } else {
+    preview.remove();
+  }
+
+  return card;
+}
 
 function setFooterYear() {
   const yearEl = document.getElementById('year');
@@ -237,8 +333,8 @@ function initMobileMenu() {
   });
 }
 
-function initScrollReveal(prefersReducedMotion) {
-  const revealEls = document.querySelectorAll('.reveal');
+function initScrollReveal(prefersReducedMotion, root = document) {
+  const revealEls = root.querySelectorAll('.reveal');
   if (!revealEls.length) return;
 
   if (prefersReducedMotion) {
@@ -412,15 +508,17 @@ function initCustomCursor() {
     ring.classList.remove('is-hidden');
   });
 
-  const hoverTargets = document.querySelectorAll('a, button, .project-card, .contact-card, [data-nav-link]');
+  const hoverSelector = 'a, button, .project-card, .contact-card, [data-nav-link]';
 
-  hoverTargets.forEach((el) => {
-    el.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') ring.classList.add('is-active');
-    });
-    el.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') ring.classList.remove('is-active');
-    });
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'mouse') {
+      ring.classList.toggle('is-active', Boolean(e.target.closest(hoverSelector)));
+    }
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (e.pointerType === 'mouse' && !e.relatedTarget?.closest?.(hoverSelector)) {
+      ring.classList.remove('is-active');
+    }
   });
 }
 
@@ -451,8 +549,8 @@ function initMagnetic() {
   });
 }
 
-function initTilt() {
-  const cards = document.querySelectorAll('[data-tilt]');
+function initTilt(root = document) {
+  const cards = root.querySelectorAll('[data-tilt]');
 
   cards.forEach((card) => {
     let rect = null;
@@ -479,8 +577,8 @@ function initTilt() {
   });
 }
 
-function initRipples() {
-  const rippleTargets = document.querySelectorAll('.ripple-target');
+function initRipples(root = document) {
+  const rippleTargets = root.querySelectorAll('.ripple-target');
 
   rippleTargets.forEach((el) => {
     el.addEventListener('pointerdown', (e) => {

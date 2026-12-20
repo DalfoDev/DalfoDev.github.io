@@ -20,6 +20,7 @@ dalfodev.github.io/
 │   └── easter-egg.css
 ├── img/
 ├── index.html
+├── projects.json
 ├── easter-egg.html
 ├── favicon.ico
 ├── .gitignore
@@ -47,6 +48,18 @@ This runs both Tailwind v4 watchers in parallel:
 
 - `src/css/main.css` -> `dist/main.css`
 - `src/css/easter-egg.css` -> `dist/easter-egg.css`
+
+Serve the repository over HTTP with `python3 -m http.server 8000` and open
+`http://localhost:8000` so the page can fetch its project data.
+
+## Projects
+
+Edit `projects.json` to add, remove, or reorder cards. Each project lists its
+`title`, `description`, `technologies`, and `repository` URL. Add a `category`
+or a `website` URL when applicable. For the card preview, use an `image` with
+its `src`, `width`, `height`, and `alt` text, or a `preview` with an array of
+`code` lines and a `caption`. Set an image's `fit` to `contain` to show it
+centered without cropping.
 
 ## Production build
 

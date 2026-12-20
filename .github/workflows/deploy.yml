@@ -40,6 +40,7 @@ jobs:
           mkdir -p _site/src/js
 
           cp index.html _site/
+          cp projects.json _site/
           cp easter-egg.html _site/
           cp favicon.ico _site/
           cp .nojekyll _site/
